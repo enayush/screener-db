@@ -93,7 +93,7 @@ python3 -m screener_db show AARTIPHARM
 
 | Key | Default | Meaning |
 |---|---|---|
-| `db` | `data/screener.db` | database file |
+| `db` | `data/screener.sqlite3` | database file |
 | `cache_dir` | `cache` | saved pages (compressed) |
 | `companies` | `companies.txt` | company list |
 | `cache_hours` | `12` | do not fetch a page again within this time |
@@ -122,13 +122,17 @@ The full schema is in [`screener_db/schema.sql`](screener_db/schema.sql). Views:
 ```python
 import sqlite3
 
-db = sqlite3.connect("data/screener.db")
+db = sqlite3.connect("data/screener.sqlite3")
 sales = db.execute(
     "SELECT period_label, value FROM v_quarterly_results "
     "WHERE symbol = ? AND metric = 'Sales' ORDER BY period_end", ("AARTIPHARM",)).fetchall()
 ratios = db.execute(
     "SELECT name, value, unit FROM v_latest_ratios WHERE symbol = ?", ("AARTIPHARM",)).fetchall()
 ```
+
+The repository includes `data/screener.sqlite3` with one company, AARTIPHARM, as read on
+25 December 2026. Your own runs write to the same file, so `git status` will show it as changed.
+Commit it only if you mean to publish what is in it.
 
 For backtesting, `first_seen_at` records when your database first learned each number.
 
@@ -138,8 +142,7 @@ For backtesting, `first_seen_at` records when your database first learned each n
 - A 403 or 429 stops the run and pauses the script for 24 hours.
 - If your session has expired, nothing is overwritten with the logged-out page.
 - Cookies are never sent to another host, even on a redirect.
-- Cached pages have form tokens and email addresses removed. `data/` and `cache/` are in
-  `.gitignore`; keep them out of any public repository.
+- Cached pages have form tokens and email addresses removed. `cache/` is in `.gitignore`.
 
 ## Troubleshooting
 

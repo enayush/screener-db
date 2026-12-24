@@ -1,4 +1,5 @@
-data/
+data/*
+!data/screener.sqlite3
 cache/
 __pycache__/
 *.db

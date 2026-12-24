@@ -1,4 +1,4 @@
-db = "data/screener.db"
+db = "data/screener.sqlite3"
 cache_dir = "cache"
 companies = "companies.txt"
 cache_hours = 12             # a page younger than this is not fetched again

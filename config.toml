@@ -1,0 +1,7 @@
+db = "data/screener.db"
+cache_dir = "cache"
+companies = "companies.txt"
+cache_hours = 12             # a page younger than this is not fetched again
+delay_seconds = 6            # between requests; never below 5
+max_companies_per_run = 25
+user_agent = "screener-db/1.0 (personal study)"
